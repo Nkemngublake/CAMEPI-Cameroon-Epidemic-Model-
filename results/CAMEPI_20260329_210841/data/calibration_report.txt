@@ -1,0 +1,24 @@
+CAMEPI Calibration Report
+Author: Nkemngu Blake  |  Run: 2026-03-29 21:10
+Note: Acceptance criterion = model within ±tolerance of UNAIDS target.
+      WDI column shows World Bank WDI estimate for reference.
+========================================================================
+  Year    Model%   Target%     WDI%    Error%     Tol   Pass
+------------------------------------------------------------------------
+  1990      0.96       1.0      0.8      -3.8     40%      ✓
+  1995      3.64       3.3      2.8     +10.3     35%      ✓
+  2001      5.16       5.6      5.0      -7.8     30%      ✓
+  2010      4.24       4.8      4.3     -11.7     30%      ✓
+  2018      3.31       3.4      3.2      -2.5     25%      ✓
+  2022      2.84       2.8      2.6      +1.6     25%      ✓
+
+Treatment Cascade 2022 (PSN/MINSANTE + Spectrum):
+------------------------------------------------------------------------
+  Diagnosed of PLHIV:    75.2%  (target 85.2%)
+  ART of diagnosed:      88.1%  (target 91.0%)
+  Overall ART coverage:  66.3%  (target 77.5%)
+
+Data sources:
+  HIV prevalence targets: UNAIDS 2023 (primary), World Bank WDI 2023 (reference)
+  Cascade targets:        PSN/MINSANTE Cameroon 2023, Spectrum Cameroon
+  calibration_data.py:    loaded

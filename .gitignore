@@ -1,0 +1,51 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Project-specific exclusions ───────────────────────────────────────────────
+
+# Results (large, regenerable) — except the reference run
+results/*
+!results/CAMEPI_20260329_210841/
+
+# Claude project memory (not for publication)
+CLAUDE.md
+
+# Archive of old model versions
+_archive/
+
+# Loose figures and reports in root (regenerable)
+*.png
+*.docx
+
+# Re-include PNGs inside the reference run (must come after *.png rule)
+!results/CAMEPI_20260329_210841/**/*.png
+
+# Old dashboard and architecture HTML
+hivec_cm_dashboard.html
+HIVEC_CM_Architecture_Diagram.html
+
+# Old CSV results in root
+hivec_cm_scenario_results.csv

@@ -1,0 +1,4 @@
+scenario,name,cum_cost_USD,art_cost_USD,test_cost_USD,prep_cost_USD,incr_cost_USD,inf_averted,icer_per_inf
+S0_CMR_baseline,S0: Cameroon Baseline,277089386.0,275355474.0,1733912.0,0.0,0.0,0.0,inf
+S1_CMR_worst,S1: Compound Crisis,227671366.0,225214643.0,2456723.0,0.0,-49418020.0,-21087.3,-inf
+S2_CMR_best,S2: Elimination Acceleration,363778349.0,269275489.0,1020231.0,93482630.0,86688963.0,53232.9,1628.48
