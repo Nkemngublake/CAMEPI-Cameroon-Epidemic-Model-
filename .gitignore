@@ -23,6 +23,7 @@ env/
 # ── OS files ──────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+.Rhistory
 
 # ── Project-specific exclusions ───────────────────────────────────────────────
 
@@ -32,6 +33,11 @@ results/*
 
 # Claude project memory (not for publication)
 CLAUDE.md
+.claude/
+.github/agents/
+
+# Pytest cache
+.pytest_cache/
 
 # Archive of old model versions
 _archive/

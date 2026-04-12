@@ -11,7 +11,6 @@ Compartments : S (Susceptible), A (Acute), C (Chronic undiagnosed), D (Diagnosed
 Calibration targets (UNAIDS / WDI / PSN):
     1990: 1.0%   2001: 5.6%   2010: 4.8%   2022: 2.8%
 
-Author  : Nkemngu Blake
 Date    : March 2026
 """
 
@@ -831,20 +830,17 @@ def run_sensitivity(central_prev_2030, dt= 0.25):
 # ---------------------------------------------------------------------------
 # FIGURE FUNCTIONS
 # ---------------------------------------------------------------------------
-AUTHOR_TAG = "CAMEPI  |  Author: Nkemngu Blake  |  2026"
 
 
 def _save(fig, path):
     """Save figure with consistent DPI and tight layout, then close."""
-    fig.text(0.99, 0.01, AUTHOR_TAG, ha="right", va="bottom",
-             fontsize=6, color="gray", style="italic")
     fig.savefig(path, dpi=CONFIG["dpi"], bbox_inches="tight")
     plt.close(fig)
     print(f"    Saved: {os.path.basename(path)}")
 
 
-def fig_01_prevalence_uncertainty(dfs_all, out_dir):
-    """Fig 01 -- National HIV prevalence 1985-2070 with 3 uncertainty bands."""
+def fig_prevalence_uncertainty(dfs_all, out_dir):
+    """National HIV prevalence 1985-2070 with 3 uncertainty bands."""
     fig, ax = plt.subplots(figsize=(12, 6))
     CAL_PTS = [(1990, 1.0), (2001, 5.6), (2010, 4.8), (2020, 3.1), (2022, 2.8)]
     ax.scatter([c[0] for c in CAL_PTS], [c[1] for c in CAL_PTS],
@@ -870,11 +866,11 @@ def fig_01_prevalence_uncertainty(dfs_all, out_dir):
     ax.set_title("National HIV Prevalence 1985-2070\nCAMEPI | Cameroon", fontsize=13, fontweight="bold")
     ax.set_xlim(1990, 2070); ax.set_ylim(bottom=0)
     ax.legend(fontsize=9); ax.grid(True, alpha=0.25)
-    _save(fig, os.path.join(out_dir, "01_prevalence_uncertainty.png"))
+    _save(fig, os.path.join(out_dir, "prevalence_uncertainty.png"))
 
 
-def fig_02_age_disaggregated(dfs_central, out_dir):
-    """Fig 02 -- Age-stratified HIV prevalence by scenario."""
+def fig_age_disaggregated(dfs_central, out_dir):
+    """Age-stratified HIV prevalence by scenario."""
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     fig.suptitle("Age-Stratified HIV Prevalence by Scenario\nCAMEPI | Cameroon",
                  fontsize=14, fontweight="bold")
@@ -896,11 +892,11 @@ def fig_02_age_disaggregated(dfs_central, out_dir):
         if ai == 0:
             ax.legend(fontsize=8)
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "02_age_disaggregated.png"))
+    _save(fig, os.path.join(out_dir, "age_disaggregated.png"))
 
 
-def fig_03_sex_incidence(dfs_central, out_dir):
-    """Fig 03 -- Male vs female HIV prevalence by scenario."""
+def fig_sex_incidence(dfs_central, out_dir):
+    """Male vs female HIV prevalence by scenario."""
     fig, axes = plt.subplots(1, 3, figsize=(15, 5))
     fig.suptitle("Sex-Disaggregated HIV Prevalence\nCAMEPI | Cameroon",
                  fontsize=13, fontweight="bold")
@@ -918,11 +914,11 @@ def fig_03_sex_incidence(dfs_central, out_dir):
         ax.set_xlim(1990, 2070); ax.set_ylim(bottom=0)
         ax.legend(fontsize=9); ax.grid(True, alpha=0.25)
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "03_sex_incidence.png"))
+    _save(fig, os.path.join(out_dir, "sex_incidence.png"))
 
 
-def fig_04_treatment_cascade(dfs_central, out_dir):
-    """Fig 04 -- Treatment cascade: diagnosed%, ART coverage% over time."""
+def fig_treatment_cascade(dfs_central, out_dir):
+    """Treatment cascade: diagnosed%, ART coverage% over time."""
     fig, axes = plt.subplots(1, 2, figsize=(13, 6))
     fig.suptitle("Treatment Cascade Trajectories\nCAMEPI | Cameroon",
                  fontsize=13, fontweight="bold")
@@ -942,11 +938,11 @@ def fig_04_treatment_cascade(dfs_central, out_dir):
         ax.set_title(lbl); ax.legend(fontsize=9); ax.grid(True, alpha=0.25)
         ax.set_xlim(2000, 2070); ax.set_ylim(0, 105)
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "04_treatment_cascade.png"))
+    _save(fig, os.path.join(out_dir, "treatment_cascade.png"))
 
 
-def fig_05_cumulative_outcomes(dfs_central, out_dir):
-    """Fig 05 -- Cumulative new infections from 1985."""
+def fig_cumulative_outcomes(dfs_central, out_dir):
+    """Cumulative new infections from 1985."""
     fig, ax = plt.subplots(figsize=(12, 6))
     for sc_key in SCENARIOS:
         sc = SCENARIOS[sc_key]
@@ -960,11 +956,11 @@ def fig_05_cumulative_outcomes(dfs_central, out_dir):
                  fontsize=13, fontweight="bold")
     ax.set_xlim(1985, 2070); ax.set_ylim(bottom=0)
     ax.legend(fontsize=10); ax.grid(True, alpha=0.25)
-    _save(fig, os.path.join(out_dir, "05_cumulative_outcomes.png"))
+    _save(fig, os.path.join(out_dir, "cumulative_outcomes.png"))
 
 
-def fig_06_cost_effectiveness(ce_df, out_dir):
-    """Fig 06 -- Stacked programme costs + ICER."""
+def fig_cost_effectiveness(ce_df, out_dir):
+    """Stacked programme costs + ICER."""
     fig, axes = plt.subplots(1, 2, figsize=(13, 6))
     fig.suptitle("Cost-Effectiveness Analysis (2025-2050, 3% Discount)\nCAMEPI | Cameroon",
                  fontsize=13, fontweight="bold")
@@ -1004,11 +1000,11 @@ def fig_06_cost_effectiveness(ce_df, out_dir):
         ax2.text(val + 0.1, bar.get_y() + bar.get_height() / 2, lbl, va="center", fontsize=9)
     ax2.grid(axis="x", alpha=0.3)
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "06_cost_effectiveness.png"))
+    _save(fig, os.path.join(out_dir, "cost_effectiveness.png"))
 
 
-def fig_07_pepfar_sweep(sweep_df, out_dir):
-    """Fig 07 -- PEPFAR funding sensitivity sweep."""
+def fig_pepfar_sweep(sweep_df, out_dir):
+    """PEPFAR funding sensitivity sweep."""
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
     fig.suptitle("PEPFAR Funding Sensitivity Sweep (S0 Baseline Structure)\nCAMEPI | Cameroon",
                  fontsize=13, fontweight="bold")
@@ -1027,11 +1023,11 @@ def fig_07_pepfar_sweep(sweep_df, out_dir):
         ax.invert_xaxis()
         ax.legend(fontsize=9); ax.grid(True, alpha=0.25)
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "07_pepfar_sweep.png"))
+    _save(fig, os.path.join(out_dir, "pepfar_sweep.png"))
 
 
-def fig_08_sensitivity_tornado(sa_df, central_prev, out_dir):
-    """Fig 08 -- Tornado chart of parameter sensitivity on 2030 prevalence."""
+def fig_sensitivity_tornado(sa_df, central_prev, out_dir):
+    """Tornado chart of parameter sensitivity on 2030 prevalence."""
     fig, ax = plt.subplots(figsize=(11, 6))
     fig.suptitle(f"Parameter Sensitivity -- Effect on 2030 HIV Prevalence\n"
                  f"CAMEPI | S0 Baseline (central 2030 prev = {central_prev:.2f}%)",
@@ -1047,11 +1043,11 @@ def fig_08_sensitivity_tornado(sa_df, central_prev, out_dir):
     ax.set_xlabel("Change in 2030 HIV Prevalence (percentage points)", fontsize=11)
     ax.legend(fontsize=9); ax.grid(axis="x", alpha=0.3)
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "08_sensitivity_tornado.png"))
+    _save(fig, os.path.join(out_dir, "sensitivity_tornado.png"))
 
 
-def fig_09_regional_prevalence(out_dir):
-    """Fig 09 -- Regional HIV prevalence bar chart (2022, 12 strata)."""
+def fig_regional_prevalence(out_dir):
+    """Regional HIV prevalence bar chart (2022, 12 strata)."""
     CONFLICT = {"North West", "South West", "Far North"}
     regions  = REGION_NAMES[:]
     prev22   = [REGION_DATA[r]["hiv_2022"] * 100 for r in regions]
@@ -1080,14 +1076,14 @@ def fig_09_regional_prevalence(out_dir):
     ax.grid(axis="x", alpha=0.25)
     ax.set_xlim(0, max(prev_s) * 1.25)
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "09_regional_prevalence.png"))
+    _save(fig, os.path.join(out_dir, "regional_prevalence.png"))
 
 
-def fig_10_scenario_dashboard(dfs_central, ce_df, out_dir):
-    """Fig 10 -- 2x3 summary dashboard."""
+def fig_scenario_dashboard(dfs_central, ce_df, out_dir):
+    """2x3 summary dashboard."""
     fig = plt.figure(figsize=(16, 10))
-    fig.suptitle("CAMEPI Scenario Summary Dashboard  |  Cameroon 1985-2070\n"
-                 "Author: Nkemngu Blake", fontsize=14, fontweight="bold")
+    fig.suptitle("CAMEPI Scenario Summary Dashboard  |  Cameroon 1985-2070",
+                 fontsize=14, fontweight="bold")
 
     metrics = [
         ("prevalence",     "HIV Prevalence (%)",            100, (1990, 2070), None),
@@ -1114,7 +1110,7 @@ def fig_10_scenario_dashboard(dfs_central, ce_df, out_dir):
             ax.legend(fontsize=7)
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
-    _save(fig, os.path.join(out_dir, "10_scenario_dashboard.png"))
+    _save(fig, os.path.join(out_dir, "scenario_dashboard.png"))
 
 
 # ---------------------------------------------------------------------------
@@ -1137,7 +1133,7 @@ def write_calibration_report(df_s0, out_dir):
 
     lines = [
         "CAMEPI Calibration Report",
-        f"Author: Nkemngu Blake  |  Run: {datetime.now().strftime('%Y-%m-%d %H:%M')}",
+        f"Run: {datetime.now().strftime('%Y-%m-%d %H:%M')}",
         f"Note= model within +/-tolerance of UNAIDS target.",
         f"      WDI column shows World Bank WDI estimate for reference.",
         "=" * 72,
@@ -1317,7 +1313,7 @@ def run_monte_carlo_lhs(n_samples= None, dt= None):
     return pd.DataFrame(rows)
 
 
-def fig_11_mc_uncertainty(mc_df, out_dir):
+def fig_mc_uncertainty(mc_df, out_dir):
     """
     Fig 11 -- Monte Carlo credible-interval envelope (S0 baseline).
 
@@ -1327,7 +1323,7 @@ def fig_11_mc_uncertainty(mc_df, out_dir):
     fig, axes = plt.subplots(1, 2, figsize=(14, 6))
     fig.suptitle(
         f"Monte Carlo Uncertainty Quantification  (LHS, N = {CONFIG['mc_samples']})\n"
-        f"CAMEPI  |  S0 Baseline  |  Author: Nkemngu Blake",
+        f"CAMEPI  |  S0 Baseline",
         fontsize=13, fontweight="bold"
     )
 
@@ -1376,7 +1372,7 @@ def fig_11_mc_uncertainty(mc_df, out_dir):
     ax.grid(True, alpha=0.25)
 
     plt.tight_layout()
-    _save(fig, os.path.join(out_dir, "11_mc_uncertainty.png"))
+    _save(fig, os.path.join(out_dir, "mc_uncertainty.png"))
 
 
 # ---------------------------------------------------------------------------
@@ -1406,7 +1402,6 @@ def main():
 
     print("=" * 64)
     print("  CAMEPI: HIV Epidemic Compartmental Model for Cameroon")
-    print("  Author : Nkemngu Blake")
     print(f"  Run    : {stamp}")
     print(f"  Output : {os.path.basename(run_dir)}")
     print("=" * 64)
@@ -1490,7 +1485,6 @@ def main():
 
     # Step 7: Save run config
     run_config = {
-        "author":     "Nkemngu Blake",
         "run_stamp":  stamp,
         "config":     {k: str(v) if not isinstance(v, (int, float, str, list, dict, bool)) else v
                        for k, v in CONFIG.items()},
@@ -1503,17 +1497,17 @@ def main():
 
     # Step 8: Generate figures
     print("\n  Generating figures...")
-    fig_01_prevalence_uncertainty(dfs_all, fig_dir)
-    fig_02_age_disaggregated(dfs_central, fig_dir)
-    fig_03_sex_incidence(dfs_central, fig_dir)
-    fig_04_treatment_cascade(dfs_central, fig_dir)
-    fig_05_cumulative_outcomes(dfs_central, fig_dir)
-    fig_06_cost_effectiveness(ce_df, fig_dir)
-    fig_07_pepfar_sweep(sweep_df, fig_dir)
-    fig_08_sensitivity_tornado(sa_df, c_prev30, fig_dir)
-    fig_09_regional_prevalence(fig_dir)
-    fig_10_scenario_dashboard(dfs_central, ce_df, fig_dir)
-    fig_11_mc_uncertainty(mc_df, fig_dir)
+    fig_prevalence_uncertainty(dfs_all, fig_dir)
+    fig_age_disaggregated(dfs_central, fig_dir)
+    fig_sex_incidence(dfs_central, fig_dir)
+    fig_treatment_cascade(dfs_central, fig_dir)
+    fig_cumulative_outcomes(dfs_central, fig_dir)
+    fig_cost_effectiveness(ce_df, fig_dir)
+    fig_pepfar_sweep(sweep_df, fig_dir)
+    fig_sensitivity_tornado(sa_df, c_prev30, fig_dir)
+    fig_regional_prevalence(fig_dir)
+    fig_scenario_dashboard(dfs_central, ce_df, fig_dir)
+    fig_mc_uncertainty(mc_df, fig_dir)
     elapsed = time.time() - t_start
     print(f"\n  [ok]  Complete in {elapsed:.1f}s")
     print(f"  [ok]  Output: {run_dir}\n")

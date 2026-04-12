@@ -7,7 +7,6 @@ Empirical reference data for model calibration, sourced from:
   - Spectrum/MINSANTE Cameroon (PSN 2023)
   - USAID/PEPFAR Cameroon contracts database
 
-Author  : Nkemngu Blake
 Project : CAMEPI
 Date    : 2026-03-29
 

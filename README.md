@@ -90,14 +90,20 @@ Calibrated against UNAIDS/WDI prevalence time series and PSN cascade targets:
 ## Repository Structure
 
 ```
-├── camepi_model.py          # Main model script (single entry point)
-├── calibration_data.py      # Empirical calibration targets (WDI, UNAIDS, PSN)
-├── calibration_inputs/      # Raw data files
-│   ├── WDI_Cameroon.csv
-│   ├── health_indicators_timeline.csv
-│   ├── USAID_Contracts_Cameroon.csv
-│   ├── usaid_contracts_processed.csv
-│   └── usaid_funding_by_year.csv
+├── camepi_model.py          # Legacy monolith retained for reference
+├── camepi/                  # Canonical modular model package
+│   ├── cli.py               # Main CLI entry point
+│   ├── params.py            # Model parameters and structural constants
+│   ├── solver.py            # ODE system and RK4 solver
+│   ├── metrics.py           # Metric extraction
+│   ├── uncertainty.py       # Sensitivity and Monte Carlo utilities
+│   ├── figures.py           # Figure generation
+│   ├── reporting.py         # Calibration report generation
+│   └── pipeline.py          # Shared execution pipeline for CLI and server
+├── server/                  # FastAPI backend + WebSocket streaming
+├── frontend/                # React + Vite interface
+├── data/
+├── docs/
 ├── results/
 │   └── CAMEPI_20260329_210841/    # Reference run
 │       ├── run_config.json
@@ -110,37 +116,53 @@ Calibrated against UNAIDS/WDI prevalence time series and PSN cascade targets:
 │       │   ├── sensitivity_analysis.csv
 │       │   └── calibration_report.txt
 │       └── figures/
-│           ├── 01_prevalence_uncertainty.png
-│           ├── 02_age_disaggregated.png
-│           ├── 03_sex_incidence.png
-│           ├── 04_treatment_cascade.png
-│           ├── 05_cumulative_outcomes.png
-│           ├── 06_cost_effectiveness.png
-│           ├── 07_pepfar_sweep.png
-│           ├── 08_sensitivity_tornado.png
-│           ├── 09_regional_prevalence.png
-│           ├── 10_scenario_dashboard.png
-│           └── 11_mc_uncertainty.png
-└── Scientific Paper/
-    └── CAMEPI Paper.docx
+│           ├── prevalence_uncertainty.png
+│           ├── age_disaggregated.png
+│           ├── sex_incidence.png
+│           ├── treatment_cascade.png
+│           ├── cumulative_outcomes.png
+│           ├── cost_effectiveness.png
+│           ├── pepfar_sweep.png
+│           ├── sensitivity_tornado.png
+│           ├── regional_prevalence.png
+│           ├── scenario_dashboard.png
+│           └── mc_uncertainty.png
+└── tests/                   # Regression and API tests
 ```
 
 ---
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.13+
 - NumPy
 - Pandas
 - Matplotlib
+- FastAPI / Uvicorn
+- Node.js 22+ for the frontend
 
 No `scipy` dependency — integration uses a custom NumPy-based RK4 solver.
 
 ## Usage
 
 ```bash
-python camepi_model.py
+python -m camepi.cli
 ```
+
+Quick exploratory run:
+
+```bash
+python -m camepi.cli --quick --scenario S0_CMR_baseline
+```
+
+Start the web interface:
+
+```bash
+make server
+make frontend
+```
+
+Then open `http://localhost:5173`.
 
 Output is written to `results/CAMEPI_YYYYMMDD_HHMMSS/` with all figures, data CSVs, and a reproducible `run_config.json`.
 
